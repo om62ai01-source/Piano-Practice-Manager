@@ -2,69 +2,38 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><meta name="description" content="مدیریت تمرین روزانه پیانو">
+<meta name="theme-color" content="#111827"><meta name="description" content="مدیریت و تحلیل تمرین روزانه پیانو">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 <title>دفتر تمرین پیانو</title>
 </head>
 <body>
 <div class="app-shell">
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">♪</div><div><h1>دفتر تمرین پیانو</h1><small>مدیریت و تحلیل تمرین‌های روزانه</small></div></div>
-    <div class="top-actions"><span id="todayLabel" class="today-label"></span><button class="icon-btn" id="installBtn" hidden title="نصب برنامه">⇩ نصب</button></div>
-  </header>
-  <div class="layout">
-    <aside class="sidebar">
-      <button class="nav active" data-page="dashboard"><span>▦</span> داشبورد</button>
-      <button class="nav" data-page="daily"><span>＋</span> ثبت تمرین روزانه</button>
-      <button class="nav" data-page="calendar"><span>▦</span> تقویم تمرین</button>
-      <button class="nav" data-page="reports"><span>▤</span> گزارش و تحلیل</button>
-      <button class="nav" data-page="lessons"><span>♫</span> مدیریت درس‌ها</button>
-      <div class="side-bottom"><button class="nav" data-page="backup"><span>⤓</span> پشتیبان‌گیری</button><p>اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p></div>
-    </aside>
-    <main class="main">
-      <section class="page active" id="page-dashboard">
-        <div class="page-heading"><div><p class="eyebrow">خلاصه عملکرد</p><h2>داشبورد</h2><p class="muted" id="dashboardDate"></p></div><button class="primary" data-goto="daily">＋ ثبت تمرین امروز</button></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span>تمرین امروز</span><strong id="statToday">۰:۰۰</strong><small id="statTodayUnits">۰ واحد ۳۰ دقیقه‌ای</small></article>
-          <article class="stat-card"><span>تمرین این هفته</span><strong id="statWeek">۰:۰۰</strong><small id="statWeekDays">۰ روز تمرین</small></article>
-          <article class="stat-card"><span>تمرین این ماه</span><strong id="statMonth">۰:۰۰</strong><small id="statMonthDays">۰ روز تمرین</small></article>
-          <article class="stat-card accent"><span>میانگین روزهای تمرین</span><strong id="statAverage">۰ دقیقه</strong><small>فقط روزهای دارای تمرین</small></article>
-        </div>
-        <div class="content-grid">
-          <article class="panel"><div class="panel-head"><div><h3>تمرین‌های امروز</h3><p class="muted">خلاصه واحدهای ثبت‌شده</p></div><button class="text-btn" data-goto="daily">ویرایش</button></div><div id="todayBreakdown" class="breakdown empty">هنوز تمرینی برای امروز ثبت نشده است.</div></article>
-          <article class="panel"><div class="panel-head"><div><h3>این هفته</h3><p class="muted">شنبه تا پنجشنبه</p></div></div><div id="weekBars" class="week-bars"></div></article>
-        </div>
-        <article class="panel"><div class="panel-head"><div><h3>مقایسه ماهانه</h3><p class="muted" id="monthCompareCaption">ماه جاری در مقایسه با ماه قبل</p></div><span id="monthChange" class="change-pill">—</span></div><div class="compare-row"><div><small>ماه قبل تا روز مشابه</small><strong id="prevMonthTotal">۰:۰۰</strong></div><div><small>ماه جاری تا امروز</small><strong id="currentMonthTotal">۰:۰۰</strong></div></div><div class="progress-track"><div id="monthProgress" class="progress-fill"></div></div><p class="tiny muted">برای مقایسه منصفانه، ماه جاری با همان تعداد روز سپری‌شده از ماه قبل مقایسه می‌شود.</p></article>
-      </section>
-      <section class="page" id="page-daily">
-        <div class="page-heading"><div><p class="eyebrow">ثبت و ویرایش</p><h2>تمرین روزانه</h2><p class="muted">هر عدد برابر با ۳۰ دقیقه تمرین است.</p></div><div class="date-controls"><button class="secondary" id="prevDay">‹</button><input id="dateInput" aria-label="تاریخ شمسی" placeholder="۱۴۰۵/۰۸/۲۵"><button class="secondary" id="nextDay">›</button><button class="secondary" id="todayBtn">امروز</button></div></div>
-        <div class="daily-summary"><div><span class="muted">مجموع تمرین این روز</span><strong id="dailyTotal">۰:۰۰</strong></div><div><span class="muted">تعداد واحدها</span><strong id="dailyUnits">۰</strong></div><div><span class="muted">تعداد درس‌های تمرین‌شده</span><strong id="dailyLessons">۰</strong></div></div>
-        <article class="panel"><div class="panel-head"><div><h3>فهرست درس‌ها</h3><p class="muted">برای هر درس تعداد واحدهای نیم‌ساعته را وارد کن.</p></div><button class="text-btn" data-goto="lessons">مدیریت درس‌ها</button></div><div id="dailyLessonList" class="lesson-entry-list"></div><div class="save-row"><span id="saveStatus" class="muted">تغییرات به‌صورت خودکار ذخیره می‌شوند.</span><button class="primary" id="saveDay">ذخیره تمرین این روز</button></div></article>
-      </section>
-      <section class="page" id="page-calendar">
-        <div class="page-heading"><div><p class="eyebrow">نمای هفتگی</p><h2>تقویم تمرین</h2><p class="muted">هفته از شنبه شروع می‌شود؛ جمعه روز استراحت است.</p></div><div class="date-controls"><button class="secondary" id="prevWeek">‹ هفته قبل</button><button class="secondary" id="thisWeek">این هفته</button><button class="secondary" id="nextWeek">هفته بعد ›</button></div></div>
-        <div id="calendarWeek" class="calendar-grid"></div>
-      </section>
-      <section class="page" id="page-reports">
-        <div class="page-heading"><div><p class="eyebrow">آمار و روند</p><h2>گزارش و تحلیل</h2><p class="muted">مجموع زمان تمرین و توزیع آن بین درس‌ها</p></div><div class="date-controls"><button class="secondary" id="reportPrev">‹</button><strong id="reportMonth"></strong><button class="secondary" id="reportNext">›</button></div></div>
-        <div class="stats-grid report-stats"><article class="stat-card"><span>مجموع ماه</span><strong id="reportTotal">۰:۰۰</strong></article><article class="stat-card"><span>روزهای تمرین</span><strong id="reportDays">۰</strong></article><article class="stat-card"><span>میانگین هر روز تمرین</span><strong id="reportAvg">۰ دقیقه</strong></article><article class="stat-card"><span>مجموع واحدها</span><strong id="reportUnits">۰</strong></article></div>
-        <article class="panel"><div class="panel-head"><div><h3>میزان تمرین هر درس</h3><p class="muted">بر اساس زمان ثبت‌شده در ماه انتخابی</p></div></div><div id="lessonReport" class="bar-report empty">برای این ماه داده‌ای ثبت نشده است.</div></article>
-        <article class="panel"><div class="panel-head"><div><h3>مقایسه با ماه قبل</h3><p class="muted" id="reportCompareText"></p></div><span id="reportChange" class="change-pill">—</span></div><div id="reportCompare" class="compare-row"></div></article>
-      </section>
-      <section class="page" id="page-lessons">
-        <div class="page-heading"><div><p class="eyebrow">شخصی‌سازی</p><h2>مدیریت درس‌ها</h2><p class="muted">هر تعداد درس خواستی اضافه کن؛ ترتیب و وضعیتشان را هم تغییر بده.</p></div></div>
-        <article class="panel"><form id="addLessonForm" class="add-lesson"><input id="newLessonName" maxlength="70" placeholder="مثلاً اتودهای چرنی ۲۹۹" required><button class="primary" type="submit">＋ افزودن درس</button></form><div id="lessonManager"></div></article>
-      </section>
-      <section class="page" id="page-backup">
-        <div class="page-heading"><div><p class="eyebrow">امنیت اطلاعات</p><h2>پشتیبان‌گیری و بازیابی</h2><p class="muted">برای جلوگیری از ازدست‌رفتن سوابق، مرتب نسخه پشتیبان بگیر.</p></div></div>
-        <article class="panel backup-panel"><div class="backup-icon">⤓</div><h3>دریافت نسخه پشتیبان</h3><p class="muted">تمام درس‌ها و سوابق تمرین در یک فایل JSON ذخیره می‌شوند. این فایل را در محل امنی نگه دار.</p><button class="primary" id="exportBtn">دانلود نسخه پشتیبان</button></article>
-        <article class="panel backup-panel"><div class="backup-icon">⤒</div><h3>بازیابی نسخه پشتیبان</h3><p class="muted">با انتخاب فایل پشتیبان، اطلاعات فعلی با اطلاعات داخل فایل جایگزین می‌شود.</p><label class="file-button">انتخاب فایل پشتیبان<input type="file" id="importFile" accept=".json,application/json" hidden></label><p id="backupStatus" class="tiny muted"></p></article>
-        <div class="notice">اطلاعات این برنامه روی همین مرورگر و همین دستگاه نگهداری می‌شود. پاک‌کردن داده‌های مرورگر ممکن است اطلاعات را حذف کند؛ فایل پشتیبان را در جای دیگری نیز نگه دار.</div>
-      </section>
-      <footer>دفتر تمرین پیانو <span>•</span> نسخه آزمایشی ۱٫۰</footer>
-    </main>
-  </div>
-</div>
-<div id="toast" class="toast" role="status"></div>
-<script src="app.js"></script>
+<header class="topbar"><div class="brand"><div class="brand-mark">♪</div><div><h1>دفتر تمرین پیانو</h1><small>مدیریت و تحلیل تمرین‌های روزانه</small></div></div><div class="top-actions"><span id="todayLabel" class="today-label"></span><button class="icon-btn" id="installBtn" hidden>⇩ نصب</button></div></header>
+<div class="layout"><aside class="sidebar">
+<button class="nav active" data-page="dashboard">▦ داشبورد</button><button class="nav" data-page="daily">＋ ثبت تمرین روزانه</button><button class="nav" data-page="calendar">▦ تقویم تمرین</button><button class="nav" data-page="reports">▤ گزارش و تحلیل</button><button class="nav" data-page="lessons">♫ مدیریت درس‌ها</button><div class="side-bottom"><button class="nav" data-page="backup">⤓ پشتیبان‌گیری</button><p>اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p></div>
+</aside><main class="main">
+<section class="page active" id="page-dashboard"><div class="page-heading"><div><p class="eyebrow">خلاصه عملکرد</p><h2>داشبورد</h2><p class="muted" id="dashboardDate"></p></div><button class="primary" data-goto="daily">＋ ثبت تمرین امروز</button></div>
+<div class="stats-grid"><article class="stat-card"><span>تمرین امروز</span><strong id="statToday">۰:۰۰</strong><small id="statTodayUnits">۰ واحد ۳۰ دقیقه‌ای</small></article><article class="stat-card"><span>تمرین این هفته</span><strong id="statWeek">۰:۰۰</strong><small id="statWeekDays">۰ روز تمرین</small></article><article class="stat-card"><span>تمرین این ماه</span><strong id="statMonth">۰:۰۰</strong><small id="statMonthDays">۰ روز تمرین</small></article><article class="stat-card accent"><span>میانگین روزهای تمرین</span><strong id="statAverage">۰ دقیقه</strong><small>فقط روزهای دارای تمرین</small></article></div>
+<div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>تمرین‌های امروز</h3><p class="muted">خلاصه واحدهای ثبت‌شده</p></div><button class="text-btn" data-goto="daily">ویرایش</button></div><div id="todayBreakdown" class="breakdown empty">هنوز تمرینی برای امروز ثبت نشده است.</div></article><article class="panel"><div class="panel-head"><div><h3>این هفته</h3><p class="muted">مقیاس ثابت؛ حداکثر ۶ ساعت (۱۲ واحد)</p></div></div><div id="weekBars" class="week-bars"></div><p class="tiny muted">هر پله برابر با ۳۰ دقیقه تمرین است.</p></article></div>
+<article class="panel"><div class="panel-head"><div><h3>مقایسه ماهانه</h3><p class="muted" id="monthCompareCaption"></p></div><span id="monthChange" class="change-pill">—</span></div><div class="compare-row"><div><small>ماه قبل تا روز مشابه</small><strong id="prevMonthTotal">۰:۰۰</strong></div><div><small>ماه جاری تا امروز</small><strong id="currentMonthTotal">۰:۰۰</strong></div></div><div class="progress-track"><div id="monthProgress" class="progress-fill"></div></div></article></section>
+<section class="page" id="page-daily"><div class="page-heading"><div><p class="eyebrow">ثبت و ویرایش</p><h2>تمرین روزانه</h2><p class="muted">هر واحد برابر با ۳۰ دقیقه تمرین است. برای هر درس می‌توانی کیفیت و ایرادها را هم ثبت کنی.</p></div><div class="date-controls"><button class="secondary" id="prevDay">‹</button><input id="dateInput" aria-label="تاریخ شمسی" placeholder="۱۴۰۵/۰۸/۲۵"><button class="secondary" id="nextDay">›</button><button class="secondary" id="todayBtn">امروز</button></div></div>
+<div class="daily-summary"><div><span class="muted">مجموع تمرین این روز</span><strong id="dailyTotal">۰:۰۰</strong></div><div><span class="muted">تعداد واحدها</span><strong id="dailyUnits">۰</strong></div><div><span class="muted">تعداد درس‌های تمرین‌شده</span><strong id="dailyLessons">۰</strong></div></div>
+<article class="panel"><div class="panel-head"><div><h3>ثبت تمرین، کیفیت و ایرادات</h3><p class="muted">نمره کیفیت از ۱ تا ۱۰؛ ایرادهای هر درس را انتخاب کن یا یادداشت آزاد بنویس.</p></div><button class="text-btn" data-goto="lessons">مدیریت درس‌ها</button></div><div id="dailyLessonList" class="lesson-entry-list"></div><div class="save-row"><span id="saveStatus" class="muted">تغییرات پس از ذخیره ثبت می‌شوند.</span><button class="primary" id="saveDay">ذخیره تمرین این روز</button></div></article></section>
+<section class="page" id="page-calendar"><div class="page-heading"><div><p class="eyebrow">مرور سوابق</p><h2>تقویم تمرین</h2><p class="muted">هفته جاری برجسته است؛ روزهای گذشته نیز در همان هفته قابل مشاهده‌اند.</p></div></div>
+<div class="tabs" role="tablist"><button class="tab active" data-calview="week">هفته جاری</button><button class="tab" data-calview="month">ماهانه</button><button class="tab" data-calview="year">سالانه</button></div>
+<div id="calendarWeekView" class="calendar-view"><div class="calendar-toolbar"><strong id="weekTitle"></strong><button class="secondary" id="thisWeek">بازگشت به هفته جاری</button></div><div id="calendarWeek" class="calendar-grid"></div></div>
+<div id="calendarMonthView" class="calendar-view" hidden><div class="calendar-toolbar"><button class="secondary" id="calMonthPrev">‹ ماه قبل</button><strong id="calMonthTitle"></strong><button class="secondary" id="calMonthNext">ماه بعد ›</button></div><div class="month-summary" id="monthSummary"></div><div id="calendarMonth" class="month-grid"></div></div>
+<div id="calendarYearView" class="calendar-view" hidden><div class="calendar-toolbar"><button class="secondary" id="calYearPrev">‹ سال قبل</button><strong id="calYearTitle"></strong><button class="secondary" id="calYearNext">سال بعد ›</button></div><div id="calendarYear" class="year-grid"></div></div>
+</section>
+<section class="page" id="page-reports"><div class="page-heading"><div><p class="eyebrow">آمار و روند</p><h2>گزارش و تحلیل</h2><p class="muted">تحلیل زمان تمرین، کیفیت اجرا و موانع پیشرفت</p></div><div class="date-controls"><button class="secondary" id="reportPrev">‹</button><strong id="reportMonth"></strong><button class="secondary" id="reportNext">›</button></div></div>
+<div class="stats-grid report-stats"><article class="stat-card"><span>مجموع ماه</span><strong id="reportTotal">۰:۰۰</strong></article><article class="stat-card"><span>روزهای تمرین</span><strong id="reportDays">۰</strong></article><article class="stat-card"><span>میانگین هر روز تمرین</span><strong id="reportAvg">۰ دقیقه</strong></article><article class="stat-card"><span>مجموع واحدها</span><strong id="reportUnits">۰</strong></article></div>
+<article class="panel"><div class="panel-head"><div><h3>تحلیل تمرین امروز در مقایسه با روزهای قبل هفته</h3><p class="muted">مقایسه بر اساس مجموع واحدهای نیم‌ساعته</p></div></div><div id="todayWeekAnalysis" class="analysis-grid"></div></article>
+<article class="panel"><div class="panel-head"><div><h3>تحلیل ماه جاری نسبت به ماه قبل</h3><p class="muted">مقایسه تا روز مشابه ماه، نه کل ماه قبل</p></div><span id="reportChange" class="change-pill">—</span></div><div id="reportCompare" class="compare-row"></div><p id="reportCompareText" class="tiny muted"></p></article>
+<article class="panel"><div class="panel-head"><div><h3>ارزیابی کیفیت تمرین هفتگی</h3><p class="muted">میانگین نمره هر درس در هفته جاری نسبت به هفته قبل</p></div></div><div id="weeklyQuality" class="analysis-list"></div></article>
+<article class="panel"><div class="panel-head"><div><h3>تحلیل ایرادات هر درس در هفته جاری</h3><p class="muted">تعداد تکرار هر ایراد و یادداشت‌های ثبت‌شده</p></div></div><div id="weeklyIssues" class="analysis-list"></div></article>
+<article class="panel"><div class="panel-head"><div><h3>جمع‌بندی پیشرفت هر درس</h3><p class="muted">ارتباط روند نمره کیفیت با ایرادهای ثبت‌شده؛ عوامل احتمالی، نه علت قطعی</p></div></div><div id="weeklyLessonSummary" class="analysis-list"></div></article>
+<article class="panel"><div class="panel-head"><div><h3>میزان تمرین هر درس در ماه انتخابی</h3><p class="muted">بر اساس زمان ثبت‌شده</p></div><button class="primary" id="pdfBtn">دریافت گزارش ماهانه PDF</button></div><div id="lessonReport" class="bar-report empty"></div></article></section>
+<section class="page" id="page-lessons"><div class="page-heading"><div><p class="eyebrow">شخصی‌سازی</p><h2>مدیریت درس‌ها</h2><p class="muted">هر تعداد درس خواستی اضافه کن؛ ترتیب و وضعیتشان را هم تغییر بده.</p></div></div><article class="panel"><form id="addLessonForm" class="add-lesson"><input id="newLessonName" maxlength="70" placeholder="مثلاً اتودهای چرنی ۲۹۹" required><button class="primary" type="submit">＋ افزودن درس</button></form><div id="lessonManager"></div></article></section>
+<section class="page" id="page-backup"><div class="page-heading"><div><p class="eyebrow">امنیت اطلاعات</p><h2>پشتیبان‌گیری و بازیابی</h2><p class="muted">برای جلوگیری از ازدست‌رفتن سوابق، مرتب نسخه پشتیبان بگیر.</p></div></div><article class="panel backup-panel"><div class="backup-icon">⤓</div><h3>دریافت نسخه پشتیبان</h3><p class="muted">تمام درس‌ها، سوابق، نمرات و ایرادات در یک فایل JSON ذخیره می‌شوند.</p><button class="primary" id="exportBtn">دانلود نسخه پشتیبان</button></article><article class="panel backup-panel"><div class="backup-icon">⤒</div><h3>بازیابی نسخه پشتیبان</h3><p class="muted">با انتخاب فایل پشتیبان، اطلاعات فعلی با اطلاعات داخل فایل جایگزین می‌شود.</p><label class="file-button">انتخاب فایل پشتیبان<input type="file" id="importFile" accept=".json,application/json" hidden></label><p id="backupStatus" class="tiny muted"></p></article><div class="notice">اطلاعات روی همین مرورگر و دستگاه نگهداری می‌شود. پاک‌کردن داده‌های مرورگر ممکن است اطلاعات را حذف کند؛ مرتب پشتیبان بگیر.</div></section>
+<footer>دفتر تمرین پیانو <span>•</span> نسخه ۲٫۰</footer></main></div></div><div id="toast" class="toast" role="status"></div><script src="app.js"></script>
 </body></html>
